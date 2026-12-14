@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação: Escritório em Ordem</title>
+<style>
+:root{--navy:#18324b;--blue:#2d6a91;--teal:#2a827c;--cream:#f5f3ed;--ink:#243342;--muted:#667785;--line:#dce3e7;--orange:#e7a34b;--red:#b95c50;--green:#397b59}
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#18324b,#2d6a91);color:white;padding:28px 20px}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:bold;color:#b9d9e7}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:5px 0 8px}header p{max-width:720px;margin:0;color:#e4eef4}
+main{padding:22px 0 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #18324b0b}
+h2{color:var(--navy);font-size:1.35rem;margin:0 0 8px}h3{margin:0 0 6px;color:var(--navy)}
+.small{color:var(--muted);font-size:.92rem}.tag{display:inline-block;background:#e8f1f5;color:#285875;border-radius:30px;padding:4px 10px;font-size:.78rem;font-weight:bold;margin:3px}
+.progressrow{display:flex;align-items:center;gap:12px}.bar{height:10px;background:#e8edf0;border-radius:20px;overflow:hidden;flex:1}.bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.office{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.room{border:2px solid var(--line);border-radius:13px;padding:15px;text-align:left;background:#fbfcfc;cursor:pointer;min-height:150px;transition:.2s;color:var(--ink)}
+.room:hover,.room.active{border-color:var(--blue);background:#eef6fa;transform:translateY(-2px)}
+.room .emoji{font-size:2rem;display:block;margin-bottom:5px}.room strong{display:block;color:var(--navy);font-size:1.05rem}.room small{color:var(--muted)}
+.room-detail{margin-top:14px;background:#f5f8f9;border-left:4px solid var(--teal);padding:16px;border-radius:8px;min-height:110px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 16px;font-weight:bold;cursor:pointer;font-size:.95rem}
+button:hover{filter:brightness(.93)}button.secondary{background:#e9eff2;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+fieldset{border:1px solid var(--line);border-radius:11px;padding:14px;margin:14px 0}legend{font-weight:bold;color:var(--navy);padding:0 6px}
+.option{display:block;padding:7px 4px;cursor:pointer}.option input{margin-right:8px;accent-color:var(--teal)}
+textarea,input[type=text]{width:100%;border:1px solid #cbd6dc;border-radius:9px;padding:11px;font:inherit;margin-top:6px;resize:vertical}
+textarea{min-height:90px}.taskgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.task{background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:12px}
+.task label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.task input{margin-top:5px;accent-color:var(--teal)}
+.floor{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#e8edf0;padding:12px;border-radius:12px;margin:14px 0}
+.zone{background:#fff;border:1px dashed #9eb0bb;border-radius:8px;padding:12px 5px;text-align:center;min-height:76px;font-size:.85rem}
+.zone strong{display:block;color:var(--navy)}.zone span{font-size:1.4rem}
+.scenario{background:#fff8ed;border:1px solid #f0d7ad;border-radius:11px;padding:15px;margin:12px 0}
+.feedback{font-weight:bold;margin-top:8px;color:var(--green)}.warning{color:#8c5b17}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
+@media(max-width:650px){.office,.taskgrid{grid-template-columns:1fr}.floor{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}}
+@media print{body{background:white}.panel{box-shadow:none;break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Desafio prático • Técnico em Assistente Administrativo</div>
+<h1>Operação: Escritório em Ordem</h1>
+<p>Uma missão de organização do ambiente de trabalho. Investigue os setores, identifique problemas e proponha soluções para tornar o escritório mais funcional, seguro e eficiente.</p>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<div class="progressrow"><div><strong>Progresso da missão</strong><div class="small" id="progressText">0 de 4 etapas concluídas</div></div><div class="bar"><span id="progressBar"></span></div></div>
+<p class="small">Tempo sugerido: 35 a 45 minutos • Faça a atividade individualmente ou em dupla. Leia cada situação e registre suas decisões.</p>
+<span class="tag">Etapa 1 • Investigação</span><span class="tag">Etapa 2 • Decisões</span><span class="tag">Etapa 3 • Organização</span><span class="tag">Etapa 4 • Imprevistos</span>
+</section>
+
+<section class="panel" id="step1">
+<span class="tag">ETAPA 1</span><h2>Explore o escritório</h2>
+<p>Selecione cada setor para investigar o que está acontecendo. Observe os problemas antes de tomar decisões.</p>
+<div class="office">
+<button class="room" data-room="recepcao" type="button"><span class="emoji">🛎️</span><strong>Recepção</strong><small>Atendimento e circulação</small></button>
+<button class="room" data-room="financeiro" type="button"><span class="emoji">🗂️</span><strong>Financeiro</strong><small>Documentos e materiais</small></button>
+<button class="room" data-room="rh" type="button"><span class="emoji">👥</span><strong>Recursos Humanos</strong><small>Privacidade e arquivos</small></button>
+<button class="room" data-room="compartilhada" type="button"><span class="emoji">🖨️</span><strong>Área compartilhada</strong><small>Equipamentos e organização</small></button>
+</div>
+<div class="room-detail" id="roomDetail" aria-live="polite"><strong>Comece sua investigação.</strong><p class="small">Clique em um dos setores acima para visualizar a situação.</p></div>
+<div class="actions"><button id="finish1" type="button">Concluir investigação</button></div>
+</section>
+
+<section class="panel" id="step2">
+<span class="tag">ETAPA 2</span><h2>Decisões administrativas</h2>
+<p>Agora que você conhece os problemas, escolha as ações mais adequadas. Pense em organização, produtividade, segurança e atendimento.</p>
+<fieldset><legend>1. A recepção está com caixas no caminho e visitantes não sabem onde aguardar. Qual deve ser a primeira ação?</legend>
+<label class="option"><input type="radio" name="q1" value="a"> Deixar as caixas ali até alguém reclamar.</label>
+<label class="option"><input type="radio" name="q1" value="b"> Desobstruir a circulação e definir um local adequado para as caixas e para a espera.</label>
+<label class="option"><input type="radio" name="q1" value="c"> Colocar mais móveis na recepção.</label></fieldset>
+<fieldset><legend>2. Há documentos misturados e sem identificação no Financeiro. O que fazer?</legend>
+<label class="option"><input type="radio" name="q2" value="a"> Separar por tipo ou assunto, conferir a identificação e guardar em local apropriado, respeitando o acesso restrito.</label>
+<label class="option"><input type="radio" name="q2" value="b"> Colocar tudo em uma única caixa.</label>
+<label class="option"><input type="radio" name="q2" value="c"> Levar os documentos para a recepção.</label></fieldset>
+<fieldset><legend>3. Qual critério deve orientar a disposição dos materiais de uso frequente?</legend>
+<label class="option"><input type="radio" name="q3" value="a"> Deixar tudo sobre as mesas para facilitar a visualização.</label>
+<label class="option"><input type="radio" name="q3" value="b"> Guardar os materiais mais usados em locais acessíveis e identificados, sem bloquear áreas de circulação.</label>
+<label class="option"><input type="radio" name="q3" value="c"> Guardar todos os materiais em armários trancados, mesmo os de uso diário.</label></fieldset>
+<label for="justification"><strong>Justifique uma das suas escolhas:</strong></label>
+<textarea id="justification" placeholder="Explique por que essa decisão contribui para o funcionamento do escritório."></textarea>
+<div class="actions"><button id="finish2" type="button">Conferir decisões</button><span id="feedback2" class="feedback" aria-live="polite"></span></div>
+</section>
+
+<section class="panel" id="step3">
+<span class="tag">ETAPA 3</span><h2>Monte um plano de organização</h2>
+<p>Imagine que sua equipe terá 10 minutos para reorganizar o ambiente. Marque as ações que considera necessárias e descreva como deixaria o escritório.</p>
+<div class="taskgrid">
+<div class="task"><label><input type="checkbox" class="plancheck"> Retirar objetos que bloqueiam corredores e passagens.</label></div>
+<div class="task"><label><input type="checkbox" class="plancheck"> Identificar pastas, caixas e espaços de armazenamento.</label></div>
+<div class="task"><label><input type="checkbox" class="plancheck"> Separar materiais de uso diário dos materiais pouco utilizados.</label></div>
+<div class="task"><label><input type="checkbox" class="plancheck"> Manter documentos confidenciais em local com acesso controlado.</label></div>
+<div class="task"><label><input type="checkbox" class="plancheck"> Deixar equipamentos compartilhados acessíveis e com espaço para uso.</label></div>
+<div class="task"><label><input type="checkbox" class="plancheck"> Definir responsáveis por manter cada área organizada.</label></div>
+</div>
+<h3 style="margin-top:18px">Visualize a nova disposição</h3>
+<p class="small">Este esquema é ilustrativo. Use-o como referência para pensar na circulação e na localização dos setores.</p>
+<div class="floor">
+<div class="zone"><span>🛎️</span><strong>Recepção</strong>Próxima à entrada</div>
+<div class="zone"><span>🚶</span><strong>Circulação</strong>Passagem livre</div>
+<div class="zone"><span>🗄️</span><strong>Arquivo</strong>Acesso controlado</div>
+<div class="zone"><span>💻</span><strong>Estações</strong>Mesas organizadas</div>
+<div class="zone"><span>🖨️</span><strong>Impressora</strong>Área compartilhada</div>
+<div class="zone"><span>📦</span><strong>Materiais</strong>Identificados</div>
+</div>
+<label for="layout"><strong>Descreva duas mudanças que faria no ambiente e explique o motivo:</strong></label>
+<textarea id="layout" placeholder="Ex.: Eu colocaria... porque..."></textarea>
+<div class="actions"><button id="finish3" type="button">Salvar plano</button><span id="feedback3" class="feedback" aria-live="polite"></span></div>
+</section>
+
+<section class="panel" id="step4">
+<span class="tag">ETAPA 4</span><h2>Imprevistos no escritório</h2>
+<p>Nem tudo acontece como planejado. Leia as situações e escolha como agir.</p>
+<div class="scenario"><strong>Situação 1 — Documentos antigos</strong><p>Durante a organização, você encontra uma pilha de documentos antigos. Alguns parecem não ter utilidade, mas não há informação sobre o prazo de guarda.</p>
+<label class="option"><input type="radio" name="q4" value="a"> Jogar tudo no lixo para liberar espaço.</label>
+<label class="option"><input type="radio" name="q4" value="b"> Separar os documentos, identificar sua origem e consultar o procedimento responsável antes de descartar qualquer item.</label>
+<label class="option"><input type="radio" name="q4" value="c"> Levar os documentos para casa.</label></div>
+<div class="scenario"><strong>Situação 2 — Impressora compartilhada</strong><p>A impressora está em um canto apertado, com papéis acumulados ao redor e dificultando o acesso.</p>
+<label class="option"><input type="radio" name="q5" value="a"> Manter no mesmo local, pois sempre esteve ali.</label>
+<label class="option"><input type="radio" name="q5" value="b"> Mudar para um local acessível, ventilado, com espaço de circulação e próximo dos usuários, considerando a infraestrutura.</label>
+<label class="option"><input type="radio" name="q5" value="c"> Colocar a impressora no chão, embaixo de uma mesa.</label></div>
+<div class="actions"><button id="finish4" type="button">Conferir imprevistos</button><span id="feedback4" class="feedback" aria-live="polite"></span></div>
+</section>
+
+<section class="panel">
+<span class="tag">MISSÃO FINAL</span><h2>Relatório da equipe</h2>
+<p>Imagine que você precisa apresentar suas propostas à pessoa responsável pelo escritório.</p>
+<label for="report"><strong>Registre um pequeno plano de ação:</strong></label>
+<textarea id="report" style="min-height:130px" placeholder="1. Problema mais urgente identificado...&#10;2. Ação que deve ser realizada...&#10;3. Como manter a organização no dia a dia..."></textarea>
+<div class="actions"><button id="print" class="secondary" type="button">Imprimir / salvar respostas em PDF</button><button id="reset" class="secondary" type="button">Reiniciar atividade</button></div>
+<p class="small" id="finalMessage" aria-live="polite">Ao concluir as quatro etapas, revise suas respostas e prepare-se para compartilhar suas decisões com a turma.</p>
+</section>
+</main>
+<footer>Atividade didática • Organização do ambiente de trabalho</footer>
+<script>
+const rooms={
+recepcao:{title:"Recepção — primeira impressão",text:"A área de espera está desorganizada. Há caixas próximas à porta, cadeiras bloqueando parte da passagem e nenhum local definido para receber visitantes. Pense na segurança, na acessibilidade e na qualidade do atendimento.",focus:"Ponto de atenção: circulação livre, acolhimento e identificação."},
+financeiro:{title:"Financeiro — documentos e materiais",text:"Existem pastas sem identificação, documentos de assuntos diferentes misturados e materiais de escritório espalhados sobre as mesas. Alguns documentos precisam ter o acesso restrito.",focus:"Ponto de atenção: classificação, identificação, armazenamento e confidencialidade."},
+rh:{title:"Recursos Humanos — privacidade",text:"Há fichas de funcionários sobre uma mesa compartilhada. Armários estão sem identificação e materiais de uso diário estão guardados junto a documentos que exigem cuidado.",focus:"Ponto de atenção: privacidade, acesso autorizado e separação dos materiais."},
+compartilhada:{title:"Área compartilhada — equipamentos",text:"A impressora está em local apertado. Há papel acumulado, cabos atravessando a passagem e ninguém sabe quem deve repor os suprimentos ou avisar quando houver problemas.",focus:"Ponto de atenção: acesso seguro, manutenção e definição de responsabilidades."}
+};
+document.querySelectorAll(".room").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".room").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+ const r=rooms[btn.dataset.room];document.getElementById("roomDetail").innerHTML="<h3>"+r.title+"</h3><p>"+r.text+"</p><strong>"+r.focus+"</strong>";
+}));
+let completed=new Set();
+function mark(n){completed.add(n);document.getElementById("progressText").textContent=completed.size+" de 4 etapas concluídas";document.getElementById("progressBar").style.width=(completed.size*25)+"%";if(completed.size===4)document.getElementById("finalMessage").textContent="Parabéns! Você concluiu as quatro etapas. Revise seu relatório e prepare-se para apresentar suas propostas.";}
+document.getElementById("finish1").onclick=()=>{if(!document.querySelector(".room.active")){alert("Explore pelo menos um setor antes de concluir.");return;}mark(1);document.getElementById("finish1").textContent="Investigação concluída ✓";};
+document.getElementById("finish2").onclick=()=>{
+ const keys={q1:"b",q2:"a",q3:"b"};let score=0;for(const [q,a] of Object.entries(keys)){if(document.querySelector('input[name="'+q+'"]:checked')?.value===a)score++;}
+ const j=document.getElementById("justification").value.trim();if(!j){document.getElementById("feedback2").textContent="Escreva uma justificativa antes de concluir.";return;}
+ document.getElementById("feedback2").textContent="Você acertou "+score+" de 3 decisões. "+(score===3?"Ótimas escolhas!":"Revise as decisões e converse sobre os critérios usados.");mark(2);document.getElementById("finish2").textContent="Decisões conferidas ✓";
+};
+document.getElementById("finish3").onclick=()=>{const count=document.querySelectorAll(".plancheck:checked").length;const t=document.getElementById("layout").value.trim();if(count<2||!t){document.getElementById("feedback3").textContent="Marque pelo menos duas ações e descreva duas mudanças.";return;}document.getElementById("feedback3").textContent=count+" ações selecionadas. Plano registrado!";mark(3);document.getElementById("finish3").textContent="Plano salvo ✓";};
+document.getElementById("finish4").onclick=()=>{const a=document.querySelector('input[name="q4"]:checked')?.value,b=document.querySelector('input[name="q5"]:checked')?.value;if(!a||!b){document.getElementById("feedback4").textContent="Responda às duas situações.";return;}const score=(a==="b"?1:0)+(b==="b"?1:0);document.getElementById("feedback4").textContent="Você acertou "+score+" de 2 situações. "+(score===2?"Boa análise dos procedimentos e da segurança!":"Reflita sobre descarte responsável e circulação segura.");mark(4);document.getElementById("finish4").textContent="Imprevistos conferidos ✓";};
+document.getElementById("print").onclick=()=>window.print();
+document.getElementById("reset").onclick=()=>{if(confirm("Deseja apagar as respostas e reiniciar a atividade?"))location.reload();};
+</script>
+</body></html>
